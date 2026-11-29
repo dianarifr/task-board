@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+    --paper: #f6f3ec;
+    --surface: #fffdf8;
+    --surface-alt: #efeae0;
+    --ink: #17150f;
+    --ink-soft: #3d382e;
+    --muted: #6a6152;
+    --line: #d9d2c2;
+    --line-strong: #b9b0a0;
+    --accent: #a83c1d;
+    --accent-hover: #8d3016;
+    --accent-ink: #fffdf8;
+    --focus: #1f5f8b;
+    --danger: #8f2413;
+
+    color-scheme: light;
+}
+
+[data-theme='dark'] {
+    --paper: #14130f;
+    --surface: #1c1a15;
+    --surface-alt: #24211a;
+    --ink: #ece6d8;
+    --ink-soft: #cdc5b3;
+    --muted: #9c9382;
+    --line: #37322a;
+    --line-strong: #4d4739;
+    --accent: #e47a4b;
+    --accent-hover: #f08a5c;
+    --accent-ink: #1a1813;
+    --focus: #7fb8dd;
+    --danger: #e88470;
+
+    color-scheme: dark;
+}
+
+@theme inline {
+    --color-paper: var(--paper);
+    --color-surface: var(--surface);
+    --color-surface-alt: var(--surface-alt);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-accent: var(--accent);
+    --color-accent-hover: var(--accent-hover);
+    --color-accent-ink: var(--accent-ink);
+    --color-focus: var(--focus);
+    --color-danger: var(--danger);
+
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-serif: ui-serif, Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    --radius-panel: 2px;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-serif);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+    }
+}
+
+@layer components {
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0 1rem;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-panel);
+        background-color: var(--surface);
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .btn:hover {
+        background-color: var(--surface-alt);
+        border-color: var(--ink-soft);
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .btn-primary {
+        border-color: var(--accent);
+        background-color: var(--accent);
+        color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+        border-color: var(--accent-hover);
+        background-color: var(--accent-hover);
+    }
+
+    .btn-quiet {
+        min-height: 36px;
+        padding: 0 0.625rem;
+        border-color: transparent;
+        background-color: transparent;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .btn-quiet:hover {
+        border-color: transparent;
+        background-color: var(--surface-alt);
+        color: var(--ink);
+    }
+
+    .field {
+        min-height: 44px;
+        width: 100%;
+        padding: 0 0.75rem;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-panel);
+        background-color: var(--surface);
+        color: var(--ink);
+        font-size: 14px;
+    }
+
+    .field::placeholder {
+        color: var(--muted);
+        opacity: 0.85;
+    }
+
+    .label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .panel {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-panel);
+        background-color: var(--surface);
+    }
+
+    .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.875rem 1.125rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.125rem 0.5rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-panel);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .count-badge {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+    }
+}
