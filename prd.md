@@ -313,7 +313,7 @@ Laravel dipilih, bukan pure JS, karena aplikasi butuh backend untuk database, up
 | Drag & drop | SortableJS |
 | Rich text editor | Trix 2 (tombol lampiran dimatikan) |
 | Sanitasi HTML | mews/purifier 3.4 |
-| Test | Pest 3 (dev only) |
+| Test | PHPUnit (bawaan Laravel 13) |
 | Build asset | Di lokal, hasil build di-commit dan diupload ke hosting |
 
 - `public/build` ikut di-commit, jangan masuk `.gitignore`.
@@ -325,12 +325,12 @@ Laravel dipilih, bukan pure JS, karena aplikasi butuh backend untuk database, up
 
 ### Tahap 1: Fondasi
 
-- [ ] Buat proyek Laravel 13, set `APP_TIMEZONE`, siapkan `.env.example`.
-- [ ] Migrasi users, boards, statuses, tasks, subtasks, attachments, tags, tag_task.
-- [ ] Factory dan seeder untuk data uji.
-- [ ] Login Google, logout, regenerate session, middleware auth.
-- [ ] Layout dasar: sidebar, header, token Tailwind 4, dark mode tanpa flash.
-- [ ] Test: user dibuat sekali walau login dua kali, perubahan email tidak membuat duplikat.
+- [x] Buat proyek Laravel 13, set `APP_TIMEZONE`, siapkan `.env.example`.
+- [x] Migrasi users, boards, statuses, tasks, subtasks, attachments, tags, tag_task.
+- [x] Factory dan seeder untuk data uji.
+- [x] Login Google, logout, regenerate session, middleware auth.
+- [x] Layout dasar: sidebar, header, token Tailwind 4, dark mode tanpa flash.
+- [x] Test: user dibuat sekali walau login dua kali, perubahan email tidak membuat duplikat.
 
 ### Tahap 2: Board dan status
 
@@ -392,6 +392,6 @@ Fitur ini sengaja ditunda agar MVP tetap sederhana. Struktur database MVP sudah 
 
 - [ ] Nama board wajib unik per akun? Default: tidak.
 - [ ] Prioritas tampil sebagai chip teks atau titik warna? Default: chip mono kecil.
-- [ ] Test memakai Pest (default) atau PHPUnit?
+- [x] Test memakai Pest (default) atau PHPUnit? Sudah diputuskan: PHPUnit.
 - [ ] Wordmark dan ikon: pakai teks "Task Board" sebagai placeholder, atau ada nama dan logo?
 - [ ] Perlu import CSV di v1? Default: tidak.
