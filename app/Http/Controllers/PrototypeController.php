@@ -41,6 +41,40 @@ class PrototypeController extends Controller
         ]);
     }
 
+    public function taskCreate(): View
+    {
+        return view('prototype.task-form', [
+            'mode' => 'create',
+            'board' => ['name' => 'Peluncuran Situs'],
+            'task' => [
+                'title' => '',
+                'description' => '',
+                'priority' => null,
+                'start_date' => '',
+                'due_date' => '',
+                'tag_names' => [],
+            ],
+            'tags' => $this->boardTags(),
+        ]);
+    }
+
+    public function taskEdit(): View
+    {
+        return view('prototype.task-form', [
+            'mode' => 'edit',
+            'board' => ['name' => 'Peluncuran Situs'],
+            'task' => [
+                'title' => 'Susun struktur halaman utama',
+                'description' => "Target: halaman utama siap dipakai untuk uji pengguna pertama.\n\nHero menjelaskan produk dalam satu kalimat.\nTiga bukti singkat, bukan testimoni panjang.\nCTA utama hanya satu warna aksen.",
+                'priority' => 'tinggi',
+                'start_date' => today()->subDays(5)->toDateString(),
+                'due_date' => today()->addDays(2)->toDateString(),
+                'tag_names' => ['desain', 'konten'],
+            ],
+            'tags' => $this->boardTags(),
+        ]);
+    }
+
     public function archive(): View
     {
         return view('prototype.archive', [
@@ -72,6 +106,8 @@ class PrototypeController extends Controller
         return [
             'name' => 'Peluncuran Situs',
             'filters' => ['Tag', 'Status', 'Prioritas', 'Deadline'],
+            'tags' => $this->boardTags(),
+            'statuses' => $this->boardStatuses(),
             'columns' => [
                 [
                     'name' => 'Pending',
@@ -155,6 +191,7 @@ class PrototypeController extends Controller
             'board' => 'Peluncuran Situs',
             'title' => 'Susun struktur halaman utama',
             'status' => 'Progress',
+            'statuses' => $this->boardStatuses(),
             'priority' => 'Tinggi',
             'start' => today()->subDays(5)->translatedFormat('j M Y'),
             'due' => $this->due(2),
@@ -167,6 +204,7 @@ class PrototypeController extends Controller
                     'description' => 'Simpan 5 referensi kertas dan tipografi serif.',
                     'url' => null,
                     'due' => null,
+                    'due_date' => null,
                     'is_done' => true,
                     'attachments' => [],
                 ],
@@ -175,6 +213,7 @@ class PrototypeController extends Controller
                     'description' => null,
                     'url' => 'https://example.com/referensi-layout',
                     'due' => null,
+                    'due_date' => null,
                     'is_done' => true,
                     'attachments' => [
                         ['name' => 'referensi-layout.pdf', 'size' => '1,4 MB'],
@@ -185,6 +224,7 @@ class PrototypeController extends Controller
                     'description' => 'Grid 12 kolom, lebar maksimum 1120px.',
                     'url' => null,
                     'due' => $this->due(1),
+                    'due_date' => today()->addDay()->toDateString(),
                     'is_done' => false,
                     'attachments' => [],
                 ],
@@ -193,6 +233,7 @@ class PrototypeController extends Controller
                     'description' => 'Uji dari 360px tanpa overflow horizontal.',
                     'url' => null,
                     'due' => $this->due(2),
+                    'due_date' => today()->addDays(2)->toDateString(),
                     'is_done' => false,
                     'attachments' => [],
                 ],
@@ -230,6 +271,33 @@ class PrototypeController extends Controller
                     'progress' => ['done' => 3, 'total' => 3],
                 ],
             ],
+        ];
+    }
+
+    /**
+     * @return array<int, array{name: string, role: string|null, is_system: bool, tasks: int}>
+     */
+    private function boardStatuses(): array
+    {
+        return [
+            ['name' => 'Pending', 'role' => 'Masuk', 'is_system' => true, 'tasks' => 3],
+            ['name' => 'Progress', 'role' => null, 'is_system' => false, 'tasks' => 2],
+            ['name' => 'Review', 'role' => null, 'is_system' => false, 'tasks' => 1],
+            ['name' => 'Selesai', 'role' => 'Selesai', 'is_system' => true, 'tasks' => 1],
+        ];
+    }
+
+    /**
+     * @return array<int, array{name: string, color: string}>
+     */
+    private function boardTags(): array
+    {
+        return [
+            $this->tag('desain', 'bata'),
+            $this->tag('konten', 'tarum'),
+            $this->tag('teknis', 'nila'),
+            $this->tag('riset', 'lumut'),
+            $this->tag('legal', 'arang'),
         ];
     }
 

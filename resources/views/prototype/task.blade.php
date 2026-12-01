@@ -12,6 +12,7 @@
         <div class="flex flex-wrap items-center gap-2">
             <span class="chip">{{ $task['status'] }}</span>
             <span class="chip">{{ $task['progress']['done'] }}/{{ $task['progress']['total'] }} sub task</span>
+            <a href="{{ route('prototype.task.edit') }}" class="btn">Edit task</a>
         </div>
     </div>
 @endsection
@@ -50,7 +51,11 @@
                     <span class="count-badge">{{ $task['progress']['done'] }}/{{ $task['progress']['total'] }}</span>
                 </div>
 
-                <ul class="divide-y divide-line">
+                <ul
+                    x-data
+                    @change="$dispatch('prototype-toast', { text: 'Prototipe: status sub task belum disimpan.' })"
+                    class="divide-y divide-line"
+                >
                     @foreach ($task['subtasks'] as $subtask)
                         <li class="flex items-start gap-3 px-4 py-3">
                             <input
@@ -88,9 +93,9 @@
                             <button
                                 type="button"
                                 class="btn btn-icon shrink-0"
-                                aria-label="Menu sub task {{ $subtask['title'] }}"
-                                aria-disabled="true"
-                                title="Belum aktif di prototipe"
+                                aria-label="Edit sub task {{ $subtask['title'] }}"
+                                aria-haspopup="dialog"
+                                onclick="document.getElementById('subtask-edit-{{ $loop->index }}').showModal()"
                             >⋯</button>
                         </li>
                     @endforeach
@@ -100,8 +105,8 @@
                     <button
                         type="button"
                         class="w-full border border-dashed border-line px-3 py-2 text-left text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
-                        aria-disabled="true"
-                        title="Belum aktif di prototipe"
+                        aria-haspopup="dialog"
+                        onclick="document.getElementById('subtask-create').showModal()"
                     >+ Tambah sub task</button>
                 </div>
             </section>
@@ -121,8 +126,8 @@
                             <button
                                 type="button"
                                 class="btn btn-quiet mt-1"
-                                aria-disabled="true"
-                                title="Belum aktif di prototipe"
+                                aria-haspopup="dialog"
+                                onclick="document.getElementById('move-task').showModal()"
                             >Pindah ke status</button>
                         </dd>
                     </div>
@@ -158,9 +163,17 @@
                     <h2 class="text-base">Aksi</h2>
                 </div>
 
-                <div class="flex flex-col gap-2 p-4">
-                    <button type="button" class="btn justify-start" aria-disabled="true" title="Belum aktif di prototipe">Duplikat task</button>
-                    <button type="button" class="btn justify-start" aria-disabled="true" title="Belum aktif di prototipe">Arsipkan task</button>
+                <div x-data class="flex flex-col gap-2 p-4">
+                    <button
+                        type="button"
+                        class="btn justify-start"
+                        @click="$dispatch('prototype-toast', { text: 'Prototipe: task belum diduplikat.' })"
+                    >Duplikat task</button>
+                    <button
+                        type="button"
+                        class="btn justify-start"
+                        @click="$dispatch('prototype-toast', { text: 'Prototipe: task belum diarsipkan.' })"
+                    >Arsipkan task</button>
                     <button
                         type="button"
                         class="btn justify-start text-danger"
@@ -172,19 +185,72 @@
         </aside>
     </div>
 
-    <dialog
-        id="delete-task"
-        class="w-[min(30rem,calc(100vw-2rem))] rounded-panel border border-line bg-surface p-0 text-ink backdrop:bg-black/40"
-    >
-        <form method="dialog" class="p-5">
+    @include('prototype._dialog-subtask', [
+        'dialogId' => 'subtask-create',
+        'title' => 'Tambah sub task',
+        'subtask' => null,
+        'submitText' => 'Tambah sub task',
+    ])
+
+    @foreach ($task['subtasks'] as $subtask)
+        @include('prototype._dialog-subtask', [
+            'dialogId' => 'subtask-edit-'.$loop->index,
+            'title' => 'Edit sub task',
+            'subtask' => $subtask,
+            'submitText' => 'Simpan sub task',
+        ])
+    @endforeach
+
+    <dialog id="move-task" class="dialog">
+        <form
+            x-data
+            @submit.prevent="$dispatch('prototype-toast', { text: 'Prototipe: status task belum diubah.' }); $el.closest('dialog').close()"
+            class="p-5"
+        >
+            <h2 class="text-lg">Pindah ke status</h2>
+            <p class="mt-1 text-sm text-muted">Drag tetap nonaktif saat filter aktif. Menu ini jadi jalur alternatif.</p>
+
+            <div class="mt-3 space-y-1">
+                @foreach ($task['statuses'] as $status)
+                    <label class="flex cursor-pointer items-center gap-2 border border-line px-3 py-2 text-sm has-[:checked]:border-line-strong has-[:checked]:bg-surface-alt">
+                        <input
+                            type="radio"
+                            name="status"
+                            value="{{ $status['name'] }}"
+                            @checked($status['name'] === $task['status'])
+                            class="size-4 accent-[var(--accent)]"
+                        >
+                        <span>{{ $status['name'] }}</span>
+                        @if ($status['role'] !== null)
+                            <span class="chip ml-auto">{{ $status['role'] }}</span>
+                        @endif
+                    </label>
+                @endforeach
+            </div>
+
+            <div class="mt-4 flex justify-end gap-2">
+                <button type="button" class="btn" onclick="this.closest('dialog').close()">Batal</button>
+                <button type="submit" class="btn btn-primary">Pindah</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="delete-task" class="dialog">
+        <form
+            x-data
+            @submit.prevent="$dispatch('prototype-toast', { text: 'Prototipe: task belum dihapus.' }); $el.closest('dialog').close()"
+            class="p-5"
+        >
             <h2 class="text-lg">Hapus task ini?</h2>
             <p class="mt-2 text-sm text-ink-soft">
                 Semua sub task dan lampiran ikut terhapus. Tindakan ini tidak bisa dibatalkan.
             </p>
             <div class="mt-4 flex justify-end gap-2">
-                <button class="btn" value="cancel">Batal</button>
-                <button class="btn btn-primary" value="confirm" aria-disabled="true" title="Belum aktif di prototipe">Hapus</button>
+                <button type="button" class="btn" onclick="this.closest('dialog').close()">Batal</button>
+                <button type="submit" class="btn btn-primary">Hapus</button>
             </div>
         </form>
     </dialog>
+
+    @include('prototype._toast')
 @endsection

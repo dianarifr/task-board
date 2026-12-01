@@ -48,6 +48,8 @@ if (app()->environment('local')) {
         Route::middleware('auth')->group(function (): void {
             Route::get('board', [PrototypeController::class, 'board'])->name('board');
             Route::get('task', [PrototypeController::class, 'task'])->name('task');
+            Route::get('task/create', [PrototypeController::class, 'taskCreate'])->name('task.create');
+            Route::get('task/edit', [PrototypeController::class, 'taskEdit'])->name('task.edit');
             Route::get('archive', [PrototypeController::class, 'archive'])->name('archive');
             Route::get('states', [PrototypeController::class, 'states'])->name('states');
         });

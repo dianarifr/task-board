@@ -98,6 +98,72 @@
             </div>
         </section>
 
+        <section class="panel md:col-span-2" x-data>
+            <div class="panel-head">
+                <h2 class="text-base">Validasi form</h2>
+                <span class="label">Error field</span>
+            </div>
+
+            <div class="grid gap-4 px-4 py-4 sm:grid-cols-2">
+                <div>
+                    <label for="error-title" class="label">Judul task</label>
+                    <input
+                        id="error-title"
+                        type="text"
+                        class="field mt-1 border-danger"
+                        value=""
+                        aria-invalid="true"
+                        aria-describedby="error-title-message"
+                    >
+                    <p id="error-title-message" class="mt-1 text-xs text-danger">Judul wajib diisi.</p>
+                </div>
+
+                <div>
+                    <span class="label">Tanggal</span>
+                    <div class="mt-1 grid grid-cols-2 gap-2">
+                        <input type="date" class="field border-danger" value="2026-12-05" aria-invalid="true" aria-label="Tanggal mulai">
+                        <input type="date" class="field border-danger" value="2026-12-01" aria-invalid="true" aria-label="Deadline">
+                    </div>
+                    <p class="mt-1 text-xs text-danger">Deadline tidak boleh lebih awal dari tanggal mulai.</p>
+                </div>
+
+                <div>
+                    <label for="error-url" class="label">URL sub task</label>
+                    <input
+                        id="error-url"
+                        type="text"
+                        class="field mt-1 border-danger"
+                        value="ftp://example.com/file"
+                        aria-invalid="true"
+                        aria-describedby="error-url-message"
+                    >
+                    <p id="error-url-message" class="mt-1 text-xs text-danger">URL hanya boleh memakai http atau https.</p>
+                </div>
+
+                <div>
+                    <label for="error-file" class="label">Lampiran</label>
+                    <input id="error-file" type="file" class="mt-1 block w-full border border-danger bg-surface px-3 py-2 text-sm" aria-invalid="true">
+                    <p class="mt-1 text-xs text-danger">File 12,4 MB melebihi batas 10 MB.</p>
+                    <p class="mt-0.5 text-xs text-muted">Sisa kuota akun: 18,6 MB dari 200 MB.</p>
+                </div>
+
+                <div class="border border-danger px-3 py-3 sm:col-span-2">
+                    <p class="text-sm font-medium text-danger">Kolom tidak bisa dihapus</p>
+                    <p class="mt-1 text-xs text-ink-soft">
+                        Kolom Progress masih berisi 2 task aktif dan 1 task arsip. Pindahkan atau hapus task dulu.
+                    </p>
+                </div>
+
+                <div class="flex justify-end sm:col-span-2">
+                    <button
+                        type="button"
+                        class="btn"
+                        @click="$dispatch('prototype-toast', { text: 'Toast prototipe: perubahan tidak disimpan.' })"
+                    >Coba toast</button>
+                </div>
+            </div>
+        </section>
+
         <section class="panel md:col-span-2">
             <div class="panel-head">
                 <h2 class="text-base">Progres sub task</h2>
@@ -147,4 +213,6 @@
             </div>
         </section>
     </div>
+
+    @include('prototype._toast')
 @endsection

@@ -329,7 +329,7 @@ Laravel dipilih, bukan pure JS, karena aplikasi butuh backend untuk database, up
 - Ketiga status default dibuat dengan `is_system = true`.
 - Rate limit 20 per 10 menit per IP dipasang di `auth/google/redirect` dan `auth/google/callback`.
 - PHPUnit: 23 test, 64 assertion.
-- Prototipe dummy hanya untuk lokal: `DemoSeeder` dipanggil manual, dan route `/prototype/*` tidak didaftarkan saat produksi maupun test.
+- Prototipe dummy hanya untuk lokal: `DemoSeeder` dipanggil manual, dan route `/prototype/*` tidak didaftarkan saat produksi maupun test. Form tambah/edit task, sub task, board, status, dan tag hanya menampilkan toast; tidak ada data yang dikirim ke server.
 
 ## Tahapan & checklist
 

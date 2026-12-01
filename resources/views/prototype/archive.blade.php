@@ -55,35 +55,39 @@
         @endforeach
     </ul>
 
-    <dialog
-        id="restore-archive"
-        class="w-[min(30rem,calc(100vw-2rem))] rounded-panel border border-line bg-surface p-0 text-ink backdrop:bg-black/40"
-    >
-        <form method="dialog" class="p-5">
+    <dialog id="restore-archive" class="dialog">
+        <form
+            x-data
+            @submit.prevent="$dispatch('prototype-toast', { text: 'Prototipe: task belum dipulihkan.' }); $el.closest('dialog').close()"
+            class="p-5"
+        >
             <h2 class="text-lg">Pulihkan task?</h2>
             <p class="mt-2 text-sm text-ink-soft">
                 Task kembali ke status asalnya dan ditempatkan di urutan paling akhir.
             </p>
             <div class="mt-4 flex justify-end gap-2">
-                <button class="btn" value="cancel">Batal</button>
-                <button class="btn btn-primary" value="confirm" aria-disabled="true" title="Belum aktif di prototipe">Pulihkan</button>
+                <button type="button" class="btn" onclick="this.closest('dialog').close()">Batal</button>
+                <button type="submit" class="btn btn-primary">Pulihkan</button>
             </div>
         </form>
     </dialog>
 
-    <dialog
-        id="delete-archive"
-        class="w-[min(30rem,calc(100vw-2rem))] rounded-panel border border-line bg-surface p-0 text-ink backdrop:bg-black/40"
-    >
-        <form method="dialog" class="p-5">
+    <dialog id="delete-archive" class="dialog">
+        <form
+            x-data
+            @submit.prevent="$dispatch('prototype-toast', { text: 'Prototipe: task belum dihapus permanen.' }); $el.closest('dialog').close()"
+            class="p-5"
+        >
             <h2 class="text-lg">Hapus permanen?</h2>
             <p class="mt-2 text-sm text-ink-soft">
                 Task, sub task, dan lampirannya akan dihapus dari database dan penyimpanan. Tindakan ini tidak bisa dibatalkan.
             </p>
             <div class="mt-4 flex justify-end gap-2">
-                <button class="btn" value="cancel">Batal</button>
-                <button class="btn btn-primary" value="confirm" aria-disabled="true" title="Belum aktif di prototipe">Hapus permanen</button>
+                <button type="button" class="btn" onclick="this.closest('dialog').close()">Batal</button>
+                <button type="submit" class="btn btn-primary">Hapus permanen</button>
             </div>
         </form>
     </dialog>
+
+    @include('prototype._toast')
 @endsection
