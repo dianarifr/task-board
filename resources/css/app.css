@@ -212,4 +212,188 @@
         color: var(--muted);
         font-variant-numeric: tabular-nums;
     }
+
+    .btn-icon {
+        min-height: 28px;
+        width: 28px;
+        padding: 0;
+        border-color: transparent;
+        background-color: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1;
+    }
+
+    .btn-icon:hover {
+        border-color: transparent;
+        background-color: var(--surface-alt);
+        color: var(--ink);
+    }
+
+    .tag-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.0625rem 0.375rem;
+        border: 1px solid transparent;
+        border-radius: var(--radius-panel);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        line-height: 1.6;
+        white-space: nowrap;
+    }
+
+    .tag-chip[data-tag='bata'] {
+        border-color: #e2b5a7;
+        background-color: #f3ddd5;
+        color: #7b2c15;
+    }
+
+    [data-theme='dark'] .tag-chip[data-tag='bata'] {
+        border-color: #5c2c1f;
+        background-color: #3a1e16;
+        color: #f0b7a3;
+    }
+
+    .tag-chip[data-tag='tarum'] {
+        border-color: #b9c1e2;
+        background-color: #dfe3f2;
+        color: #2f3a6b;
+    }
+
+    [data-theme='dark'] .tag-chip[data-tag='tarum'] {
+        border-color: #3a4368;
+        background-color: #232841;
+        color: #c3cdf0;
+    }
+
+    .tag-chip[data-tag='lumut'] {
+        border-color: #b9caa1;
+        background-color: #e0e8d6;
+        color: #3c5227;
+    }
+
+    [data-theme='dark'] .tag-chip[data-tag='lumut'] {
+        border-color: #3c5227;
+        background-color: #26301c;
+        color: #c3d8a8;
+    }
+
+    .tag-chip[data-tag='kunyit'] {
+        border-color: #dfc684;
+        background-color: #f5e8c8;
+        color: #6b4f10;
+    }
+
+    [data-theme='dark'] .tag-chip[data-tag='kunyit'] {
+        border-color: #6b5626;
+        background-color: #3a2f14;
+        color: #ecd08a;
+    }
+
+    .tag-chip[data-tag='nila'] {
+        border-color: #a9c4d6;
+        background-color: #d9e6ee;
+        color: #1f4b63;
+    }
+
+    [data-theme='dark'] .tag-chip[data-tag='nila'] {
+        border-color: #2f5062;
+        background-color: #1b2f3a;
+        color: #a9d3e8;
+    }
+
+    .tag-chip[data-tag='jambu'] {
+        border-color: #dfb1c1;
+        background-color: #f3dce3;
+        color: #6d2740;
+    }
+
+    [data-theme='dark'] .tag-chip[data-tag='jambu'] {
+        border-color: #5e3040;
+        background-color: #3a1f29;
+        color: #efb8ca;
+    }
+
+    .tag-chip[data-tag='tebu'] {
+        border-color: #adccbb;
+        background-color: #dcebe3;
+        color: #255640;
+    }
+
+    [data-theme='dark'] .tag-chip[data-tag='tebu'] {
+        border-color: #2f5847;
+        background-color: #1c3129;
+        color: #a9dcc4;
+    }
+
+    .tag-chip[data-tag='arang'] {
+        border-color: #c9c4b9;
+        background-color: #e6e3dc;
+        color: #45403a;
+    }
+
+    [data-theme='dark'] .tag-chip[data-tag='arang'] {
+        border-color: #4a453d;
+        background-color: #2c2a26;
+        color: #cfc8bd;
+    }
+
+    .due-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.0625rem 0.375rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-panel);
+        background-color: var(--surface);
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        line-height: 1.6;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .due-chip[data-state='soon'] {
+        border-color: #dcc06f;
+        background-color: #fbf4de;
+        color: #6f5210;
+    }
+
+    [data-theme='dark'] .due-chip[data-state='soon'] {
+        border-color: #6b5626;
+        background-color: #302815;
+        color: #ecd08a;
+    }
+
+    .due-chip[data-state='overdue'] {
+        border-color: #d9a294;
+        background-color: #f8e3dd;
+        color: #8f2413;
+    }
+
+    [data-theme='dark'] .due-chip[data-state='overdue'] {
+        border-color: #6d3327;
+        background-color: #331b16;
+        color: #e88470;
+    }
+
+    .progress-track {
+        display: inline-flex;
+        width: 3.25rem;
+        height: 3px;
+        overflow: hidden;
+        background-color: var(--line);
+    }
+
+    .progress-fill {
+        display: block;
+        height: 100%;
+        background-color: var(--ink-soft);
+    }
+
+    .prototype-note {
+        border: 1px dashed var(--line-strong);
+        background-color: var(--surface-alt);
+        color: var(--ink-soft);
+    }
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? 'Task Board' }}</title>
+    <title>@yield('title', 'Task Board')</title>
     <script>
         (function () {
             var root = document.documentElement;

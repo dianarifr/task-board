@@ -3,6 +3,7 @@
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PrototypeController;
 use App\Http\Controllers\ThemeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -39,3 +40,16 @@ Route::middleware('auth')->group(function (): void {
 
     Route::put('/theme', [ThemeController::class, 'update'])->name('theme.update');
 });
+
+if (app()->environment('local')) {
+    Route::prefix('prototype')->name('prototype.')->group(function (): void {
+        Route::get('login', [PrototypeController::class, 'login'])->name('login');
+
+        Route::middleware('auth')->group(function (): void {
+            Route::get('board', [PrototypeController::class, 'board'])->name('board');
+            Route::get('task', [PrototypeController::class, 'task'])->name('task');
+            Route::get('archive', [PrototypeController::class, 'archive'])->name('archive');
+            Route::get('states', [PrototypeController::class, 'states'])->name('states');
+        });
+    });
+}

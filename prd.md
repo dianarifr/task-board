@@ -321,6 +321,16 @@ Laravel dipilih, bukan pure JS, karena aplikasi butuh backend untuk database, up
 - Callback OAuth: `https://domain/auth/google/callback`, harus persis sama dengan yang didaftarkan.
 - File privat di `storage/app/private/attachments/{user_id}/{ulid}`. Tidak perlu `storage:link` karena file di-stream.
 
+## Catatan implementasi Tahap 1
+
+- Lingkungan lokal memakai MySQL 8 (`task_board`); test otomatis tetap SQLite in-memory lewat `phpunit.xml`.
+- `public/build` ikut di-commit dan tidak masuk `.gitignore`.
+- Folder tooling agen (`.agents/`, `.claude/`, `.grok/`) di-ignore.
+- Ketiga status default dibuat dengan `is_system = true`.
+- Rate limit 20 per 10 menit per IP dipasang di `auth/google/redirect` dan `auth/google/callback`.
+- PHPUnit: 23 test, 64 assertion.
+- Prototipe dummy hanya untuk lokal: `DemoSeeder` dipanggil manual, dan route `/prototype/*` tidak didaftarkan saat produksi maupun test.
+
 ## Tahapan & checklist
 
 ### Tahap 1: Fondasi
